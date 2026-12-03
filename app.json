@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "CediSmart",
+    "slug": "cedismart",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": [
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#075B3B",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindseye.cedismart"
+    },
+    "android": {
+      "package": "com.mindseye.cedismart",
+      "adaptiveIcon": {
+        "backgroundColor": "#075B3B"
+      }
+    }
+  }
+}
