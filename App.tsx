@@ -11,6 +11,7 @@ import Learn from './src/screens/Learn';
 import Gallery from './src/screens/Gallery';
 import History from './src/screens/History';
 import Settings from './src/screens/Settings';
+import { fontFor, useAppFonts } from './src/fonts';
 
 const NAV_ITEMS = [{id:'Convert',icon:'⇄'},{id:'FX',icon:'🌐'},{id:'Historical',icon:'▤'},{id:'Learn',icon:'◉'},{id:'Gallery',icon:'▧'},{id:'History',icon:'◷'},{id:'Settings',icon:'⚙'}];
 
@@ -31,6 +32,7 @@ export default function App() {
   const [fxLoading, setFxLoading] = useState(false);
   const [fxError, setFxError] = useState('');
   const [fxReload, setFxReload] = useState(0);
+  const [fontsLoaded] = useAppFonts();
   const theme: Theme = getTheme(darkMode);
   const ui: UIComponents = createUI(theme);
   const { Header } = ui;
@@ -101,5 +103,6 @@ export default function App() {
     History: <History theme={theme} ui={ui} history={history} onShare={share} onDelete={deleteHistoryItem} onClearAll={clearHistory} />,
     Settings: <Settings theme={theme} ui={ui} darkMode={darkMode} onToggleDark={()=>setDarkMode(!darkMode)} />,
   };
-  return <SafeAreaView style={[styles.safe,{backgroundColor:theme.ivory}]}><StatusBar {...({ backgroundColor: theme.green } as Record<string, unknown>)} barStyle="light-content"/><Header/><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView key={tab} contentContainerStyle={styles.content}>{screens[tab]}</ScrollView></KeyboardAvoidingView><View style={[styles.nav,{backgroundColor:theme.white,borderColor:theme.line}]}><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navScroll}>{NAV_ITEMS.map(n=><TouchableOpacity key={n.id} onPress={()=>setTab(n.id)} style={styles.navItem}><Text style={{fontSize:19,color:tab===n.id?theme.green:theme.muted,fontWeight:'900'}}>{n.icon}</Text><Text style={{fontSize:9,fontWeight:tab===n.id?'900':'600',color:tab===n.id?theme.green:theme.muted,marginTop:3}}>{n.id}</Text></TouchableOpacity>)}</ScrollView></View></SafeAreaView>;
+  if (!fontsLoaded) return null;
+  return <SafeAreaView style={[styles.safe,{backgroundColor:theme.ivory}]}><StatusBar {...({ backgroundColor: theme.green } as Record<string, unknown>)} barStyle="light-content"/><Header/><KeyboardAvoidingView style={{flex:1}} behavior={Platform.OS==='ios'?'padding':undefined}><ScrollView key={tab} contentContainerStyle={styles.content}>{screens[tab]}</ScrollView></KeyboardAvoidingView><View style={[styles.nav,{backgroundColor:theme.white,borderColor:theme.line}]}><ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.navScroll}>{NAV_ITEMS.map(n=><TouchableOpacity key={n.id} onPress={()=>setTab(n.id)} style={styles.navItem}><Text style={{fontSize:19,color:tab===n.id?theme.green:theme.muted,fontFamily:fontFor(900),fontWeight:'900'}}>{n.icon}</Text><Text style={{fontSize:9,fontFamily:fontFor(tab===n.id?900:600),fontWeight:tab===n.id?'900':'600',color:tab===n.id?theme.green:theme.muted,marginTop:3}}>{n.id}</Text></TouchableOpacity>)}</ScrollView></View></SafeAreaView>;
 }

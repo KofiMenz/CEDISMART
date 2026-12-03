@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions, Linking } from 'react-native';
 import { styles } from './ui';
 import { Theme } from './theme';
+import { fontFor } from './fonts';
 
 interface Ad {
   tag: string;
@@ -63,10 +64,10 @@ export default function AdSlider({ theme }: { theme: Theme }) {
       {ADS.map((ad, i) => (
         <TouchableOpacity key={ad.title} activeOpacity={ad.url ? 0.85 : 1} onPress={() => openAd(ad)} style={{ width: cardWidth }}>
           <View style={[styles.card, { backgroundColor: theme.green, borderColor: theme.green, minHeight: 118 }]}>
-            <Text style={{ color: theme.gold, fontSize: 10, fontWeight: '900', letterSpacing: 1.4 }}>{ad.tag}</Text>
-            <Text style={{ color: '#FFFFFF', fontSize: 18, fontWeight: '900', marginTop: 6 }}>{ad.title}</Text>
-            <Text style={{ color: '#DCEBE1', fontSize: 12, lineHeight: 18, marginTop: 6 }}>{ad.body}</Text>
-            {ad.cta ? <Text style={{ color: theme.gold, fontSize: 11, fontWeight: '900', marginTop: 10, letterSpacing: 0.6 }}>{ad.cta.toUpperCase()} →</Text> : null}
+            <Text style={{ color: theme.gold, fontSize: 10, fontFamily:fontFor(900),fontWeight:'900', letterSpacing: 1.4 }}>{ad.tag}</Text>
+            <Text style={{ color: '#FFFFFF', fontSize: 18, fontFamily:fontFor(900),fontWeight:'900', marginTop: 6 }}>{ad.title}</Text>
+            <Text style={{ fontFamily: fontFor(400), color: '#DCEBE1', fontSize: 12, lineHeight: 18, marginTop: 6 }}>{ad.body}</Text>
+            {ad.cta ? <Text style={{ color: theme.gold, fontSize: 11, fontFamily:fontFor(900),fontWeight:'900', marginTop: 10, letterSpacing: 0.6 }}>{ad.cta.toUpperCase()} →</Text> : null}
           </View>
         </TouchableOpacity>
       ))}
