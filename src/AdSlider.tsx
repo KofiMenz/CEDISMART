@@ -66,7 +66,7 @@ export default function AdSlider({ theme }: { theme: Theme }) {
           <View style={[styles.card, { backgroundColor: theme.green, borderColor: theme.green, minHeight: 118 }]}>
             <Text style={{ color: theme.gold, fontSize: 10, fontFamily:fontFor(900),fontWeight:'900', letterSpacing: 1.4 }}>{ad.tag}</Text>
             <Text style={{ color: '#FFFFFF', fontSize: 18, fontFamily:fontFor(900),fontWeight:'900', marginTop: 6 }}>{ad.title}</Text>
-            <Text style={{ fontFamily: fontFor(400), color: '#DCEBE1', fontSize: 12, lineHeight: 18, marginTop: 6 }}>{ad.body}</Text>
+            <Text style={{ fontFamily: fontFor(400), color: '#D6E2F2', fontSize: 12, lineHeight: 18, marginTop: 6 }}>{ad.body}</Text>
             {ad.cta ? <Text style={{ color: theme.gold, fontSize: 11, fontFamily:fontFor(900),fontWeight:'900', marginTop: 10, letterSpacing: 0.6 }}>{ad.cta.toUpperCase()} →</Text> : null}
           </View>
         </TouchableOpacity>

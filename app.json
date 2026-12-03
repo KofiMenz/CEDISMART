@@ -9,7 +9,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#075B3B",
+          "backgroundColor": "#1F5C9E",
           "image": "./assets/splash-icon.png",
           "imageWidth": 200
         }
@@ -23,7 +23,7 @@
     "android": {
       "package": "com.mindseye.cedismart",
       "adaptiveIcon": {
-        "backgroundColor": "#075B3B"
+        "backgroundColor": "#1F5C9E"
       }
     }
   }
