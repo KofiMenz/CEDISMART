@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, Alert } from 'react-native';
 import { money, QUICK_AMOUNTS } from '../data';
 import { styles, UIComponents } from '../ui';
 import { Theme } from '../theme';
+import AdSlider from '../AdSlider';
 
 export type Direction = 'newToOld' | 'oldToNew';
 
@@ -28,6 +29,7 @@ export default function Converter({ theme, ui, direction, setDirection, amount, 
     Alert.alert('Saved', 'This conversion has been added to your history.');
   };
   return <>
+    <AdSlider theme={theme} />
     <Text style={[styles.heading,{color:theme.dark}]}>Convert Ghana cedis</Text><Text style={[styles.subheading,{color:theme.muted}]}>A simple, offline converter for the 2007 redenomination.</Text>
     <Card>
       <Label>CONVERSION DIRECTION</Label>
