@@ -1,11 +1,29 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, Alert } from 'react-native';
 import { money, parseAmount, CURRENCIES } from '../data';
-import { styles } from '../ui';
+import { styles, UIComponents } from '../ui';
+import { Theme } from '../theme';
 
-export default function FXConverter({ theme, ui, fxFrom, setFxFrom, fxTo, setFxTo, fxAmount, setFxAmount, fxRates, fxUpdated, fxLoading, fxError, onReload, onSave }) {
+export interface FXConverterProps {
+  theme: Theme;
+  ui: UIComponents;
+  fxFrom: string;
+  setFxFrom: (v: string) => void;
+  fxTo: string;
+  setFxTo: (v: string) => void;
+  fxAmount: string;
+  setFxAmount: (v: string) => void;
+  fxRates: Record<string, number> | null;
+  fxUpdated: string;
+  fxLoading: boolean;
+  fxError: string;
+  onReload: () => void;
+  onSave: (source: string, output: string, label: string) => void;
+}
+
+export default function FXConverter({ theme, ui, fxFrom, setFxFrom, fxTo, setFxTo, fxAmount, setFxAmount, fxRates, fxUpdated, fxLoading, fxError, onReload, onSave }: FXConverterProps) {
   const { Card, Label, Button, Field } = ui;
-  const chooseCurrency = (code, side) => {
+  const chooseCurrency = (code: string, side: 'from' | 'to') => {
     if (side === 'from') {
       if (code === fxTo) setFxTo(fxFrom);
       setFxFrom(code);
@@ -14,7 +32,7 @@ export default function FXConverter({ theme, ui, fxFrom, setFxFrom, fxTo, setFxT
       setFxTo(code);
     }
   };
-  const CurrencyChoices = ({ side, selected }) => <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8,paddingVertical:3}}>{CURRENCIES.map(cur=><TouchableOpacity key={cur.code} onPress={()=>chooseCurrency(cur.code,side)} style={[styles.chip,{backgroundColor:selected===cur.code?theme.green:theme.pale,borderWidth: selected===cur.code?0:1,borderColor:theme.line}]}><Text style={{color:selected===cur.code?'#FFFFFF':theme.green,fontWeight:'800'}}>{cur.flag} {cur.code}</Text></TouchableOpacity>)}</ScrollView>;
+  const CurrencyChoices = ({ side, selected }: { side: 'from' | 'to'; selected: string }) => <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{gap:8,paddingVertical:3}}>{CURRENCIES.map(cur=><TouchableOpacity key={cur.code} onPress={()=>chooseCurrency(cur.code,side)} style={[styles.chip,{backgroundColor:selected===cur.code?theme.green:theme.pale,borderWidth: selected===cur.code?0:1,borderColor:theme.line}]}><Text style={{color:selected===cur.code?'#FFFFFF':theme.green,fontWeight:'800'}}>{cur.flag} {cur.code}</Text></TouchableOpacity>)}</ScrollView>;
   const fromInfo = CURRENCIES.find(c=>c.code===fxFrom);
   const toInfo = CURRENCIES.find(c=>c.code===fxTo);
   const fxInput = parseAmount(fxAmount);
@@ -37,7 +55,7 @@ export default function FXConverter({ theme, ui, fxFrom, setFxFrom, fxTo, setFxT
       </View>
       <View style={styles.buttonRow}>
         <View style={{flex:1}}><Button title={fxLoading?'UPDATING…':'REFRESH RATE'} onPress={onReload} secondary/></View>
-        <View style={{flex:1}}><Button title="SAVE TO HISTORY" onPress={()=>{if(fxResult===null)return Alert.alert('Rate unavailable','Wait for a rate or check your internet connection.');onSave(`${fxFrom} ${money(fxInput)}`,`${fxTo} ${money(fxResult)}`,`Foreign exchange · ${fxFrom}/${fxTo}`);Alert.alert('Saved','Your foreign currency conversion has been added to history.');}}/></View>
+        <View style={{flex:1}}><Button title="SAVE TO HISTORY" onPress={()=>{if(fxResult===null||fxInput===null)return Alert.alert('Rate unavailable','Wait for a rate or check your internet connection.');onSave(`${fxFrom} ${money(fxInput)}`,`${fxTo} ${money(fxResult)}`,`Foreign exchange · ${fxFrom}/${fxTo}`);Alert.alert('Saved','Your foreign currency conversion has been added to history.');}}/></View>
       </View>
       {fxLoading?<Text style={{color:theme.muted,fontSize:11,marginTop:10}}>Retrieving latest available reference rate…</Text>:null}
       {fxError?<Text style={{color:theme.red,fontSize:11,marginTop:8}}>{fxError}</Text>:null}
